@@ -43,26 +43,26 @@ public class UserController {
 	
 	@GetMapping("/me")
 	public ResponseEntity<UserResponse> getMyProfile(@RequestHeader("X-User-Id") String userId) {
-		return ResponseEntity.ok(userService.getById(userId));
+		return ResponseEntity.ok(userService.getUserById(userId));
 	}
 
 	@GetMapping("/{userId}")
 	public ResponseEntity<UserResponse> getById(@PathVariable String userId) {
-		return ResponseEntity.ok(userService.getById(userId));
+		return ResponseEntity.ok(userService.getUserById(userId));
 	}
 	
 	@PostMapping("/{userId}/funds/add")
-	public ResponseEntity<UserService> addFunds(@PathVariable String userId, @RequestParam BigDecimal amount){
+	public ResponseEntity<UserResponse> addFunds(@PathVariable String userId, @RequestParam BigDecimal amount){
 		return ResponseEntity.ok(userService.addFunds(userId, amount));
 	}
 	
 	@PostMapping("/{userId}/funds/deduct")
-	public ResponseEntity<UserService> deductFunds(@PathVariable String userId, @RequestParam BigDecimal amount){
+	public ResponseEntity<UserResponse> deductFunds(@PathVariable String userId, @RequestParam BigDecimal amount){
 		return ResponseEntity.ok(userService.deductFunds(userId, amount));
 	}
 	
 	@PostMapping("/{userId}/funds/credit")
-	public ResponseEntity<UserService> creditFunds(@PathVariable String userId, @RequestParam BigDecimal amount){
+	public ResponseEntity<UserResponse> creditFunds(@PathVariable String userId, @RequestParam BigDecimal amount){
 		return ResponseEntity.ok(userService.creditFunds(userId, amount));
 	}
 }
